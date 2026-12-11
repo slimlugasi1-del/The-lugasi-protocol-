@@ -1,0 +1,51 @@
+.runtime-section{padding-bottom:10px}
+.runtime-section .section-heading{align-items:center}
+.runtime-badge{display:flex;align-items:center;color:#a8b7a9;font:9px var(--mono);letter-spacing:.08em}
+.runtime-intro{max-width:680px;margin:-12px 0 25px;color:#919a92;line-height:1.6}
+.runtime-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tier-card,.runtime-panel{background:var(--panel);border:1px solid var(--line);padding:22px}
+.tier-card{display:flex;flex-direction:column;min-height:290px}
+.tier-card.cloud-tier{background:linear-gradient(145deg,#141b17,#111513 72%);border-color:#3c4b3b}
+.tier-top{display:flex;align-items:center;justify-content:space-between}
+.tier-icon{color:var(--lime);font-size:25px}
+.tier-card h3{margin:24px 0 8px;font-size:21px;letter-spacing:-.04em}
+.tier-card p{color:#919a92;font-size:12px;line-height:1.55;margin:0}
+.profile-list{display:grid;gap:6px;margin-top:16px}
+.profile-row{display:flex;justify-content:space-between;gap:8px;color:#aab8a7;font:9px var(--mono)}
+.profile-row span:last-child{color:#718071;text-align:right}
+.tier-specs{display:grid;gap:9px;margin-top:auto;padding-top:22px}
+.tier-specs span{display:flex;justify-content:space-between;color:#718071;font:9px var(--mono);letter-spacing:.04em}
+.tier-specs strong{color:#c3ccc2;font-weight:400;text-align:right}
+.runtime-panel{display:flex;flex-direction:column}
+.runtime-panel .panel-head{margin-bottom:4px}
+.runtime-panel .panel-head span:first-child{color:var(--lime)}
+.runtime-panel.is-offline .panel-head span:first-child{color:#ffbd66}
+.runtime-panel.is-offline .live-dot{background:#ffbd66;box-shadow:0 0 12px #ffbd66}
+.route-step{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #222a23}
+.route-number{color:var(--lime);font:10px var(--mono)}
+.route-step strong,.route-step small{display:block}
+.route-step strong{font-size:11px}
+.route-step small{margin-top:4px;color:#718071;font:9px var(--mono)}
+.runtime-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.runtime-controls label{display:grid;gap:7px;color:#718071;font:9px var(--mono);letter-spacing:.04em}
+.runtime-controls select{width:100%;padding:9px 8px;border:1px solid var(--line);border-radius:0;background:#151a17;color:var(--text);font:10px var(--mono)}
+.runtime-controls select:focus-visible,.network-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.route-message{margin:15px 0 10px;padding:12px;background:#1a211a;color:#aab8a7;font-size:11px;line-height:1.5}
+.network-toggle{margin-top:0;cursor:pointer}
+.prompt-runner{display:grid;gap:9px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.prompt-runner>label{color:#718071;font:9px var(--mono);letter-spacing:.04em}
+.prompt-runner textarea{width:100%;min-height:76px;resize:vertical;padding:10px;border:1px solid var(--line);background:#151a17;color:var(--text);font:11px/1.5 var(--sans)}
+.prompt-runner textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.prompt-runner .lime-btn{margin:0}
+.prompt-runner .lime-btn:disabled{opacity:.6;cursor:wait}
+.execution-result{display:none;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#1a211a;color:#c3ccc2;font-size:11px;line-height:1.55}
+.execution-result.visible{display:block}
+.execution-result.error{color:#ffbd66}
+.history-panel{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;color:#718071;font:9px var(--mono);letter-spacing:.04em}
+.history-list{display:grid;gap:7px;margin-top:10px}
+.history-row{display:flex;justify-content:space-between;gap:12px;color:#aab8a7;font:9px var(--mono);letter-spacing:0}
+.history-row span:last-child{color:#718071;text-align:right}
+.runtime-note{margin-top:14px;color:#68756a;font:9px var(--mono);line-height:1.5}
+@media(max-width:800px){.runtime-layout,.tier-grid{grid-template-columns:1fr}.tier-card{min-height:250px}.runtime-badge{font-size:8px}}
+@media(max-width:480px){.runtime-controls{grid-template-columns:1fr}}
