@@ -4,20 +4,44 @@ Neon-green, Hugging Face–inspired model discovery dashboard.
 
 ## Run locally
 
-Open `index.html` directly, or serve the folder with:
+The dashboard and routing API are served together by the Python standard-library server. Set your OpenRouter key in the server environment (never in browser code):
 
 ```bash
-python3 -m http.server 4173
+export OPENROUTER_API_KEY="your-key"
+export OPENROUTER_MODEL="openai/gpt-4o-mini" # optional
+python3 server.py
 ```
 
-Then visit `http://localhost:4173`.
+Visit `http://127.0.0.1:4173`. The server binds to loopback by default. SQLite data is stored in `dowe.db`; set `DOWE_DB` to choose another path.
+
+To enable local inference, configure an OpenAI-compatible endpoint and its model before starting the server:
+
+```bash
+export DOWE_LOCAL_BASE_URL="http://127.0.0.1:11434/v1"
+export DOWE_LOCAL_MODEL="your-local-model"
+```
+
+An optional `DOWE_LOCAL_API_KEY` is sent to the local endpoint. When local inference is configured, fitting requests stay local; otherwise requests route to OpenRouter when available.
 
 ## Included
 
 - Live public model metadata from the Hugging Face Hub API
 - Search, model filters, model detail dialogs, and model-card links
+- SQLite-backed model profiles and route history
+- Memory/workload-aware local, OpenRouter, or defer routing
+- Dashboard prompt runner, provider status, and simulated offline routing
 - Agent workflow cards
 - Training/customization workspace UI
 - Local fallback models when the API is unavailable
 
-The training and agent controls are currently front-end interactions. Connect a backend, authentication, GPU provider, and database before using them for real jobs.
+Route memory values are sample estimates for the seeded profiles, not hardware benchmarks. Prompts are not stored in route history, but cloud-routed prompts are sent to OpenRouter. The training and agent controls remain front-end previews.
+
+## API
+
+- `GET /api/health` — runtime and provider configuration status
+- `GET /api/models` — persisted model profiles
+- `GET /api/history` — recent routing decisions (no prompt text)
+- `POST /api/route` — choose local, cloud, or defer for a memory/workload profile
+- `POST /api/chat` — route and execute a prompt through the configured provider
+
+Run the backend tests with `python3 -m unittest discover -s tests -v` and the dashboard test with `node --test tests/runtime_ui.test.js`.
