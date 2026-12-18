@@ -430,5 +430,5 @@ def serve(host="127.0.0.1", port=4173, db_path=DEFAULT_DB_PATH):
 if __name__ == "__main__":
     serve(
         host=os.environ.get("DOWE_HOST", "127.0.0.1"),
-        port=int(os.environ.get("DOWE_PORT", "4173")),
+        port=int(os.environ.get("DOWE_PORT", os.environ.get("PORT", "4173"))),
     )
