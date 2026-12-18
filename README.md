@@ -28,6 +28,7 @@ An optional `DOWE_LOCAL_API_KEY` is sent to the local endpoint. When local infer
 - Live public model metadata from the Hugging Face Hub API
 - Live catalog stats for the current results; sample fallback models are labeled and excluded from the stats
 - Search, model filters, model detail dialogs, and model-card links
+- Model-to-runtime deployment-review handoff; the selected Hugging Face weights are not downloaded or executed
 - SQLite-backed model profiles and route history
 - Memory/workload-aware local, OpenRouter, or defer routing
 - Dashboard prompt runner, provider status, and simulated offline routing

@@ -34,6 +34,7 @@
             <div class="tier-top"><span class="tier-icon">⌂</span><span class="status-tag">ON DEVICE</span></div>
             <h3>Local edge</h3>
             <p>Fit quantized models to available memory, reserving headroom for context and runtime overhead.</p>
+            <div class="profile-list" id="modelProfiles" aria-live="polite"></div>
             <div class="tier-specs"><span>LATENCY<strong>Low when feasible</strong></span><span>NETWORK<strong>Not required</strong></span><span>STATE<strong>Device-local</strong></span></div>
           </article>
           <article class="tier-card cloud-tier">
@@ -54,6 +55,16 @@
           </div>
           <div class="route-message" id="routeMessage" aria-live="polite"></div>
           <button class="ghost-run network-toggle" id="networkToggle" type="button" aria-pressed="false">Simulate offline mode →</button>
+          <div class="prompt-runner">
+            <label for="promptInput">TRY A REQUEST</label>
+            <textarea id="promptInput" maxlength="12000" placeholder="Ask something to test the selected route…"></textarea>
+            <button class="lime-btn" id="runPrompt" type="button">Route and run <span>↗</span></button>
+            <div class="execution-result" id="executionResult" role="status" aria-live="polite"></div>
+          </div>
+          <div class="history-panel">
+            <span>RECENT ROUTES · PROMPTS ARE NOT SAVED</span>
+            <div class="history-list" id="routeHistory" aria-live="polite"></div>
+          </div>
           <small class="runtime-note">Memory figures are illustrative estimates, not device measurements. The backend exposes routing and chat APIs; cloud generation uses OpenRouter, while local generation needs a configured OpenAI-compatible endpoint.</small>
         </aside>
       </div>
