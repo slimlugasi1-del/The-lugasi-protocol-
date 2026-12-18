@@ -14,6 +14,16 @@ python3 server.py
 
 Visit `http://127.0.0.1:4173`. The server binds to loopback by default. SQLite data is stored in `dowe.db`; set `DOWE_DB` to choose another path.
 
+## Connect the published app to OpenRouter
+
+GitHub Pages hosts only the static website; it cannot run the Python API or safely store an OpenRouter key. To use live routing, deploy this repository as a web service using the included `render.yaml`:
+
+1. In Render, choose **New → Blueprint**, connect this GitHub repository, and deploy the blueprint.
+2. When prompted, enter your OpenRouter key for `OPENROUTER_API_KEY` in Render's environment settings. Do not add it to GitHub files, Pages settings, or browser code.
+3. Open the deployed Render URL. The page and Python API are served together there; confirm `/api/health` reports `cloud_configured: true`.
+
+The GitHub Pages site remains a static preview and cannot make authenticated OpenRouter requests by itself. Render's free service may sleep when idle, and its local SQLite history is not durable across service restarts.
+
 To enable local inference, configure an OpenAI-compatible endpoint and its model before starting the server:
 
 ```bash
